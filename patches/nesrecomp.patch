@@ -1,0 +1,15 @@
+diff --git a/runner/cyc/cyc_sdl.c b/runner/cyc/cyc_sdl.c
+index fc8fb87..5fd2f9e 100644
+--- a/runner/cyc/cyc_sdl.c
++++ b/runner/cyc/cyc_sdl.c
+@@ -643,6 +643,10 @@ static void apply_picture_scale(void)
+ static void window_size(int display, int *w, int *h)
+ {
+     int pw = s_tex_w, ph = logical_h(), scale = s_set.window_scale;
++    if (ph > 240) {     /* a picture drawn at several times the NES size: the scale still counts NES rows */
++        pw = (pw * 240 + ph / 2) / ph;
++        ph = 240;
++    }
+     *w = pw * scale;
+     *h = ph * scale;
+     SDL_Rect area;

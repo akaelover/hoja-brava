@@ -1,0 +1,12 @@
+# El juego y todo lo que sale de él: nunca se sube
+*.nes
+*.sav
+*.zip
+build*/
+cycle-*/
+diagnostics/
+saves/
+# Se descargan con preparar.sh
+nesrecomp/
+recomp-ui/
+*.png

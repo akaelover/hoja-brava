@@ -1,0 +1,4 @@
+[game]
+name = "Hoja Brava"
+output_prefix = "hojabrava"
+cycle_accurate = true

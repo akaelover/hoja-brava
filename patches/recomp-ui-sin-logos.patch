@@ -1,0 +1,27 @@
+diff --git a/src/common/backends/imgui/launcher_imgui.cpp b/src/common/backends/imgui/launcher_imgui.cpp
+index 84d5bda..50dc24b 100644
+--- a/src/common/backends/imgui/launcher_imgui.cpp
++++ b/src/common/backends/imgui/launcher_imgui.cpp
+@@ -18160,7 +18160,8 @@ void draw_ui(LauncherModel* m, const LauncherTheme& th, int logical_w, int logic
+         if (g_wordmark.id && g_wordmark.w > 0) {
+             ImGui::Dummy(ImVec2(0, px(2)));
+             image_fit(g_wordmark, 240, 20);
+-        } else if (m->platform && m->platform[0]) {
++        } else if (m->platform && m->platform[0] &&
++                   strcmp(m->platform, "NINTENDO ENTERTAINMENT SYSTEM") != 0) {
+             ImGui::PushStyleColor(ImGuiCol_Text, col(th.text_muted));
+             ImGui::TextUnformatted(m->platform);
+             ImGui::PopStyleColor();
+diff --git a/src/consoles/nes/nes_profile.h b/src/consoles/nes/nes_profile.h
+index 9944dc6..5180311 100644
+--- a/src/consoles/nes/nes_profile.h
++++ b/src/consoles/nes/nes_profile.h
+@@ -91,7 +91,7 @@ static const SystemProfile kSystemProfileNes = {
+                               "NES ROM (.nes)" },
+     /* renderer_labels   */ kNesRendererLabels,   // Accelerated/Software (SDL output)
+     /* hide_audio_freq   */ 1,      // runner has no audio-frequency setting (Volume only)
+-    /* brand             */ "brand_nes.tga",      // red "Nintendo" pill, not the SNES swoosh
++    /* brand             */ "",                   // no console maker logo in this port
+ };
+ 
+ // ---- name aliases + ABI capability defaults -------------------------------------
